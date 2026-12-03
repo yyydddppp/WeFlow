@@ -42,9 +42,12 @@ import {
 // The Engine answers its hello only after it has started the Native/security
 // hosts and reopened the selected account (Vault host, SQLCipher, a 5 s busy
 // wait). A cold boot with on-access scanning can exceed the 5 s request default;
-// an Engine that fails still exits and is reported at once.
+// an Engine that fails still exits and is reported at once. The sealed runtime
+// also re-verifies its payload on every launch: on machines where that check is
+// single-core CPU bound for ~90 s, a 120 s budget leaves too little room for the
+// Engine handshake, so keep the outer budget above both steps.
 const ENGINE_STARTUP_TIMEOUT_MS = 180_000
-const LITE_STARTUP_BUDGET_MS = 120_000
+const LITE_STARTUP_BUDGET_MS = 300_000
 const ENGINE_STOP_GRACE_MS = 1500
 const ENGINE_PROTECTION_DRAIN_MS = 75_000
 
